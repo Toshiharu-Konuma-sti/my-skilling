@@ -24,7 +24,13 @@ services:
       KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: "64k"
       KONG_NGINX_PROXY_PROXY_BUFFERS: "8 64k"
     volumes:
-      - ./certs:/etc/kong/certs:ro
+      # certs/ が無い場合に Docker が root 権限で空ディレクトリを自動作成しないようにする
+      - type: bind
+        source: ./certs
+        target: /etc/kong/certs
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - "8000:8000"
       - "8443:8443"

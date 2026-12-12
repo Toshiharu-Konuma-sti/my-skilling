@@ -233,3 +233,42 @@ show_list_container()
 }
 # }}}
 
+
+# {{{ run_kong_deck()
+# deck をローカルにインストールせず、公式コンテナイメージ(kong/deck)で実行する
+# deck コマンド本体と同様に、環境変数 DECK_* (OAS/state ファイルから参照するもの) も参照する
+# 必要な環境変数は、呼び出し前に load_env_file 等で export しておくこと
+# $1: コンテナへマウントするディレクトリ (ホストと同じパスでマウントするため、deck の引数にホストのパスをそのまま渡せる)
+# $2: Konnect の URL (例: https://jp.api.konghq.com)
+# $3: Control Plane 名
+# $4: Konnect の Personal Access Token
+# $5以降: deck のサブコマンドと引数 (例: gateway ping)
+run_kong_deck()
+{
+	_mount_dir="$1"
+	_addr="$2"
+	_cp_name="$3"
+	_token="$4"
+	shift 4
+
+	_env_opts=""
+	for _name in $(env | grep '^DECK_' | cut -d= -f1); do
+		_env_opts="$_env_opts -e $_name"
+	done
+
+	# 値はコマンドライン引数に出さず、環境変数経由で渡す
+	# -u: 生成ファイルの所有者を実行ユーザーにする
+	DECK_KONNECT_ADDR="$_addr" \
+	DECK_KONNECT_CONTROL_PLANE_NAME="$_cp_name" \
+	DECK_KONNECT_TOKEN="$_token" \
+	docker run --rm \
+		-u "$(id -u):$(id -g)" \
+		-v "${_mount_dir}:${_mount_dir}" \
+		-w "${_mount_dir}" \
+		-e DECK_KONNECT_ADDR \
+		-e DECK_KONNECT_CONTROL_PLANE_NAME \
+		-e DECK_KONNECT_TOKEN \
+		$_env_opts \
+		kong/deck:v1.70.2 "$@"
+}
+# }}}

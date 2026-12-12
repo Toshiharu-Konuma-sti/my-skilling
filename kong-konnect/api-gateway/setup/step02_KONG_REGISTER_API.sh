@@ -26,13 +26,10 @@ TARGETS=($(get_oas_targets "$CUR_DIR" "$@"))
 main()
 {
 	# 実行環境に必須コマンドの存在を確認
-	check_required_commands "deck"
+	check_required_commands "docker"
 
 	echo "### 🚀 接続確認: deck gateway ping ..."
-	deck gateway ping \
-		--konnect-token "${KONNECT_TOKEN}" \
-		--konnect-addr "${KONNECT_ADDR}" \
-		--konnect-control-plane-name "${CP_NM}"
+	run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" gateway ping
 
 	# Kongへ登録する各OASファイルをループで処理
 	local base_name
@@ -49,21 +46,18 @@ main()
 
 		# OASファイルからKong設定ファイルに変換
 		echo "### 📦 deck file openapi2kong (${base_name}) ..."
-		deck file openapi2kong -s "${my_oas}" -o "${my_kng}"
+		run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" \
+			file openapi2kong -s "${my_oas}" -o "${my_kng}"
 
 		# Kong設定ファイルの書式を確認
 		echo "### 🔍 deck gateway validate (${base_name}) ..."
-		deck gateway validate "${my_kng}" \
-			--konnect-token "${KONNECT_TOKEN}" \
-			--konnect-addr "${KONNECT_ADDR}" \
-			--konnect-control-plane-name "${CP_NM}"
+		run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" \
+			gateway validate "${my_kng}"
 
 		# Kongへ設定をKonnectへ適用
 		echo "### 🚢 deck gateway apply (${base_name}) ..."
-		deck gateway apply "${my_kng}" \
-			--konnect-token "${KONNECT_TOKEN}" \
-			--konnect-addr "${KONNECT_ADDR}" \
-			--konnect-control-plane-name "${CP_NM}"
+		run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" \
+			gateway apply "${my_kng}"
 
 		echo "✅ ${base_name} の登録が完了しました。"
 		echo ""
