@@ -211,4 +211,3 @@ main()
 start_banner
 main
 finish_banner $S_TIME
-finish_banner $S_TIME

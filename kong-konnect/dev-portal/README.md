@@ -53,16 +53,9 @@ Kong Dev Portal の構造概要図です。
 
 #### ローカル環境での準備
 
-1. **decK** をインストールします。
+1. **Docker** をインストールします。decK のインストールは不要です。`setup/` 配下のスクリプトが、公式コンテナイメージ（`kong/deck`）を一時的に起動して実行します。
 
-   - 参考: [https://developer.konghq.com/deck/](https://developer.konghq.com/deck/)
-
-   ```bash
-   $ curl -LO https://github.com/Kong/deck/releases/download/v1.55.0/deck_v1.55.0_amd64.deb
-   $ sudo dpkg -i ./deck_v1.55.0_amd64.deb
-   $ deck version
-     decK v1.55.0 (19a389c)
-   ```
+   - 参考: [初期環境構築: Docker Engine on Ubuntu](https://github.com/Toshiharu-Konuma-sti/setup-docs-for-hands-on/tree/main/setup-docker-engine-on-ubuntu)
 
 2. **curl / jq / awk** がインストールされていることを確認します。
 
