@@ -49,8 +49,7 @@ Kong Konnectにアクセスして事前準備をします。
 1. Docker をインストールします。
    - 参考: [初期環境構築: Docker Engine on Ubuntu](https://github.com/Toshiharu-Konuma-sti/setup-docs-for-hands-on/tree/main/setup-docker-engine-on-ubuntu)
 
-1. decK をインストールします。
-   - 参考: [decK（Kong Konnect CLI）](../README.md#deckkong-konnect-cli)
+1. decK のインストールは不要です。`setup/` 配下のスクリプトが、公式コンテナイメージ（`kong/deck`）を一時的に起動して実行します。
 
 1. 体験用スクリプト内のcurlコマンドがホスト名「keycloak」でコンテナへアクセスできるよう、hostsファイルに名前解決用のエントリを登録します。
    - Linux(WSL): /etc/hosts

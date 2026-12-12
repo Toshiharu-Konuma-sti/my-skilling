@@ -9,7 +9,15 @@ services:
       - OLLAMA_DEBUG=1
     volumes:
       - ollama-data:/root/.ollama
-      - ./models:/models:ro   # ollama create 用: GGUF をサーバー側ファイルシステムから参照する
+      # ollama create 用: GGUF をサーバー側ファイルシステムから参照する
+      # models/ が無い場合に Docker が root 権限で自動作成しないよう、create_host_path: false で起動を失敗させる
+      # (先に BEFORE_CONTAINER_DOWNLOAD_MODELS.sh を実行すること)
+      - type: bind
+        source: ./models
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - "11434:11434"
     networks:
@@ -36,7 +44,13 @@ services:
     environment:
       - OLLAMA_HOST=http://ollama:11434
     volumes:
-      - ./models:/models:ro   # BEFORE_CONTAINER_DOWNLOAD_MODELS.sh で事前ダウンロードした GGUF を参照 (サーバー側に同じパスでマウント済み)
+      # BEFORE_CONTAINER_DOWNLOAD_MODELS.sh で事前ダウンロードした GGUF を参照 (models/ が無ければ起動を失敗させる)
+      - type: bind
+        source: ./models
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
     entrypoint:
       - "/bin/sh"
       - "-c"

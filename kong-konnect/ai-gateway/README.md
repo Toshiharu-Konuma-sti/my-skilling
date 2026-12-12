@@ -188,7 +188,6 @@ Kong Konnect で事前準備をします。
 
    | ツール | 参照先 | 利用箇所 |
    |---|---|---|
-   | decK | [decK（Kong Konnect CLI）](../README.md#deckkong-konnect-cli) | [setup/](./setup/)  配下のスクリプト |
    | jq | [初期環境構築: ユーティリティツール on Ubuntu > jq](https://github.com/Toshiharu-Konuma-sti/setup-docs-for-hands-on/tree/main/setup-utils-on-ubuntu#jq-%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89) | [container/](./container/), [try-my-hand/](./try-my-hand/)  配下のスクリプト |
    | npx | [初期環境構築: ユーティリティツール on Ubuntu > npx](https://github.com/Toshiharu-Konuma-sti/setup-docs-for-hands-on/tree/main/setup-utils-on-ubuntu#npx-%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89) | [try-my-hand/testMCP_INSPECTOR.sh](./try-my-hand/testMCP_INSPECTOR.sh) |
 

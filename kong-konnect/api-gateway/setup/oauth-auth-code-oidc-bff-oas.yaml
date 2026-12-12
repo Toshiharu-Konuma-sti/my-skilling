@@ -30,6 +30,7 @@ paths:
         name: openid-connect
         config:
           issuer: "http://keycloak:8080/realms/handson"
+          cache_tokens_salt: "oauth-auth-code-oidc-bff-salt"
           client_id:
             - "${{ env \"DECK_KC_CLIENT_ID_OIDC_BFF\" }}"
           client_secret:

@@ -62,7 +62,7 @@ AIGW_FILES=(
 main()
 {
 	# 実行環境に必須コマンドの存在を確認
-	check_required_commands "deck"
+	check_required_commands "docker"
 
 	# マスター設定ファイルの存在確認
 	echo "### 📋 設定ファイルの存在確認 ..."
@@ -80,10 +80,7 @@ main()
 	fi
 
 	echo "### 🚀 接続確認: deck gateway ping ..."
-	deck gateway ping \
-		--konnect-token "${KONNECT_TOKEN}" \
-		--konnect-addr "${KONNECT_ADDR}" \
-		--konnect-control-plane-name "${CP_NM}"
+	run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" gateway ping
 
 	# 全設定ファイルをまとめてバリデーション (位置引数として渡す)
 	local deck_state_args=()
@@ -92,19 +89,13 @@ main()
 	done
 
 	echo "### 🔍 deck gateway validate (全設定ファイル) ..."
-	deck gateway validate \
-		"${deck_state_args[@]}" \
-		--konnect-token "${KONNECT_TOKEN}" \
-		--konnect-addr "${KONNECT_ADDR}" \
-		--konnect-control-plane-name "${CP_NM}"
+	run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" \
+		gateway validate "${deck_state_args[@]}"
 
 	# 全設定ファイルをまとめてKonnectへ適用
 	echo "### 🚢 deck gateway apply (全設定ファイル) ..."
-	deck gateway apply \
-		"${deck_state_args[@]}" \
-		--konnect-token "${KONNECT_TOKEN}" \
-		--konnect-addr "${KONNECT_ADDR}" \
-		--konnect-control-plane-name "${CP_NM}"
+	run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" \
+		gateway apply "${deck_state_args[@]}"
 
 	echo ""
 	echo "🎉 Kong AI Gateway の設定が正常に完了しました！"

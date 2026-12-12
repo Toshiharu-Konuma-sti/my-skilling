@@ -23,13 +23,10 @@ API_LIST="api001"
 main()
 {
 	# 実行環境に必須コマンドの存在を確認
-	check_required_commands "deck"
+	check_required_commands "docker"
 
 	echo "### 🚀 接続確認: deck gateway ping ..."
-	deck gateway ping \
-		--konnect-token "${KONNECT_TOKEN}" \
-		--konnect-addr "${KONNECT_ADDR}" \
-		--konnect-control-plane-name "${CP_NM}"
+	run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" gateway ping
 
 	local api_dir
 	for api_dir in ${API_LIST}; do
@@ -60,21 +57,18 @@ main()
 
 			# OAS → Kong 設定ファイルに変換
 			echo "### 📦 deck file openapi2kong (${base_name}) ..."
-			deck file openapi2kong -s "${oas_file}" -o "${kng_file}"
+			run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" \
+				file openapi2kong -s "${oas_file}" -o "${kng_file}"
 
 			# Kong 設定ファイルの書式を確認
 			echo "### 🔍 deck gateway validate (${base_name}) ..."
-			deck gateway validate "${kng_file}" \
-				--konnect-token "${KONNECT_TOKEN}" \
-				--konnect-addr "${KONNECT_ADDR}" \
-				--konnect-control-plane-name "${CP_NM}"
+			run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" \
+				gateway validate "${kng_file}"
 
 			# Konnect へ設定を適用
 			echo "### 🚢 deck gateway apply (${base_name}) ..."
-			deck gateway apply "${kng_file}" \
-				--konnect-token "${KONNECT_TOKEN}" \
-				--konnect-addr "${KONNECT_ADDR}" \
-				--konnect-control-plane-name "${CP_NM}"
+			run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" \
+				gateway apply "${kng_file}"
 
 			echo "✅ ${base_name} の Gateway 登録が完了しました。"
 		done  # *-oas.yaml ループ終端

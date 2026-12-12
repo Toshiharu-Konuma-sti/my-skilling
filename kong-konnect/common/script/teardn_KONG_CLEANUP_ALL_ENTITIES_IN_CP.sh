@@ -18,21 +18,15 @@ KONNECT_TOKEN=${KONNECT_PAT}
 main()
 {
 	# 必須コマンドの存在確認
-	check_required_commands "deck"
+	check_required_commands "docker"
 
 	echo "### 🚀 接続確認: deck gateway ping ..."
-	deck gateway ping \
-		--konnect-token "${KONNECT_TOKEN}" \
-		--konnect-addr "${KONNECT_ADDR}" \
-		--konnect-control-plane-name "${CP_NM}"
+	run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" gateway ping
 
 	echo "---[ Cleaning up Control Plane: ${CP_NM} ]---"
 
 	echo "### 🧹 deck gateway reset (Delete ALL entities) ..."
-	deck gateway reset -f \
-		--konnect-token "${KONNECT_TOKEN}" \
-		--konnect-addr "${KONNECT_ADDR}" \
-		--konnect-control-plane-name "${CP_NM}"
+	run_kong_deck "${CUR_DIR}" "${KONNECT_ADDR}" "${CP_NM}" "${KONNECT_TOKEN}" gateway reset -f
 
 	echo "✅ コントロールプレーン '${CP_NM}' の清掃が完了しました。"
 	echo ""
